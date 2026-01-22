@@ -4,11 +4,15 @@ version: '3.8'
 x-base-config: &base-config
   ports:
     - "11235:11235"  # Gunicorn port
+  # Using Dokploy-managed environment variables to avoid missing files
   environment:
     - OPENAI_API_KEY=${OPENAI_API_KEY:-}
     - OPENAI_BASE_URL=${OPENAI_BASE_URL}
     - LLM_PROVIDER=${LLM_PROVIDER:-}
     - SECURITY_API_KEYS=${SECURITY_API_KEYS:-}
+  # Optional: if you use local development, you may create .llm.env and uncomment below
+  # env_file:
+  #   - .llm.env       # API keys (create from .llm.env.example)
   volumes:
     - /dev/shm:/dev/shm  # Chromium performance
   deploy:
